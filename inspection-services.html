@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspection Services | DatumX Geomatics</title>
+  <meta name="description" content="Drone-based inspection for structures and facilities that are hard, slow or unsafe to reach on foot.">
+  <meta name="theme-color" content="#013648">
+  <meta property="og:title" content="Inspection Services | DatumX Geomatics">
+  <meta property="og:description" content="Drone-based inspection for structures and facilities that are hard, slow or unsafe to reach on foot.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/datumx-logo.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23013648'/%3E%3Cpath d='M37.5 6.5 29.5 2.5 2.5 31.5 10.5 37Z' fill='%2312BBB4'/%3E%3Cpath d='M2.5 6.5 10.5 2.5 37.5 31.5 29.5 37Z' fill='%23F3F3E7'/%3E%3Ccircle cx='20' cy='19.6' r='3.4' fill='%23C63A33'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="reticle" aria-hidden="true">
+    <svg class="pin" viewBox="0 0 26 36">
+      <path class="pin-body" d="M13 1.2C7.2 1.2 2.6 5.8 2.6 11.6c0 7.9 10.4 23.2 10.4 23.2s10.4-15.3 10.4-23.2C23.4 5.8 18.8 1.2 13 1.2Z"/>
+      <circle class="pin-eye" cx="13" cy="11.6" r="3.9"/>
+    </svg>
+    <span class="ping"></span>
+    <div class="coord">E 0000&nbsp;&nbsp;N 0000</div>
+  </div>
+
+  <div id="pole" aria-hidden="true">
+    <div class="shaft">
+      <div class="marker"></div>
+      <div class="rl">RL 1042.60</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a href="index.html" class="logo keyboard-focus" aria-label="DatumX Geomatics — home">
+        <picture>
+          <source srcset="img/datumx-logo-reversed.webp" type="image/webp">
+          <img class="logo-img" src="img/datumx-logo-reversed.png" width="1268" height="745"
+               alt="DatumX Geomatics">
+        </picture>
+      </a>
+      <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html" aria-current="page">Services</a>
+          <a href="approach.html">Approach</a>
+          <a href="technology.html">Technology</a>
+          <a href="industries.html">Industries</a>
+          <a href="contact.html">Contact</a>
+      </div>
+      <a href="contact.html" class="btn btn-primary navcta keyboard-focus">Request a quote</a>
+      <button class="navtoggle keyboard-focus" aria-expanded="false" aria-controls="mobilenav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobilenav" id="mobilenav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html" aria-current="page">Services</a>
+          <a href="approach.html">Approach</a>
+          <a href="technology.html">Technology</a>
+          <a href="industries.html">Industries</a>
+          <a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn btn-primary keyboard-focus">Request a quote</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="masthead">
+      <div class="wrap">
+        <span class="eyebrow">Service IN / 05</span>
+        <h1>Inspection Services</h1>
+        <p>Drone-based inspection for structures and facilities that are hard, slow or unsafe to reach on foot.</p>
+        <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp;
+          <a href="services.html">Services</a> &nbsp;/&nbsp; Inspection Services</div>
+      </div>
+    </section>
+
+    <div class="page-media">
+      <img src="img/svc-inspection-services.png" width="1200" height="675" alt="Point-cloud render: a drone inspecting a building façade, with located defects marked on the panels">
+    </div>
+
+    <section class="section reveal in">
+      <div class="wrap">
+        <div class="about-grid">
+          <div>
+            <p>Access is usually the expensive part of an inspection. Scaffold, rope access, cherry pickers and shutdowns cost more than the inspection itself and take the asset out of use while they are up.</p>
+            <p>A UAV reaches most of the same surfaces in a fraction of the time, and returns a positioned, repeatable image set rather than a set of notes. Because the imagery is georeferenced, the same façade can be flown again next year and compared directly.</p>
+            <p>Flights are planned around the permissions each site requires and flown by certified pilots. Confined and GPS-denied spaces are covered by a caged platform where an open-rotor aircraft cannot go.</p>
+          </div>
+          <div class="instrument-visual">
+            <div class="vis-title">At a glance</div>
+            <div class="readout-line"><span>Platforms</span><span>Multirotor and caged confined-space UAV</span></div>
+            <div class="readout-line"><span>Sensors</span><span>High-resolution RGB and thermal</span></div>
+            <div class="readout-line"><span>Permissions</span><span>Flights planned to the approvals each site needs</span></div>
+            <div class="readout-line"><span>Output</span><span>Annotated imagery, positioned defect register</span></div>
+            <div class="readout-line"><span>Repeatability</span><span>Flight plans stored for like-for-like reflights</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--card reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">What's included</span>
+          <h2>The parts of the service.</h2>
+        </div>
+        <div class="services-grid">
+          <article class="card">
+            <span class="code">01</span>
+            <h3>Façade inspection</h3>
+            <p>Cladding, glazing, sealant and concrete surfaces recorded at close range without scaffold.</p>
+          </article>
+          <article class="card">
+            <span class="code">02</span>
+            <h3>Roof inspection</h3>
+            <p>Membranes, plant, drainage and flashing surveyed without anyone going up there.</p>
+          </article>
+          <article class="card">
+            <span class="code">03</span>
+            <h3>Thermal mapping</h3>
+            <p>Heat signatures for moisture ingress, insulation gaps and electrical faults.</p>
+          </article>
+          <article class="card">
+            <span class="code">04</span>
+            <h3>Infrastructure inspection</h3>
+            <p>Bridges, soffits, towers, tanks and stacks captured from angles a person cannot safely hold.</p>
+          </article>
+          <article class="card">
+            <span class="code">05</span>
+            <h3>Industrial documentation</h3>
+            <p>Plant condition recorded during a shutdown window and delivered before restart.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--navy reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">How it runs</span>
+          <h2>From scope to issued deliverable.</h2>
+        </div>
+        <div class="value-grid">
+          <div class="value-cell">
+            <div class="vn">01</div>
+            <h4>Plan the flight</h4>
+            <p>Access, permissions, weather window and the exact surfaces that need covering.</p>
+          </div>
+          <div class="value-cell">
+            <div class="vn">02</div>
+            <h4>Fly</h4>
+            <p>Certified pilot with a spotter, capturing to a stored flight plan so the survey can be repeated.</p>
+          </div>
+          <div class="value-cell">
+            <div class="vn">03</div>
+            <h4>Process</h4>
+            <p>Imagery positioned against the structure, thermal aligned to visual where both were flown.</p>
+          </div>
+          <div class="value-cell">
+            <div class="vn">04</div>
+            <h4>Report</h4>
+            <p>Findings marked on the imagery with locations, so a defect can be found again on site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="wrap">
+        <div class="about-grid">
+          <div>
+            <span class="eyebrow">Typical applications</span>
+            <ul class="strengths" style="margin-top:1.6rem;">
+            <li><span class="tick">&#9633;</span> Façade condition surveys</li>
+            <li><span class="tick">&#9633;</span> Roof and waterproofing investigations</li>
+            <li><span class="tick">&#9633;</span> Pre-handover defect capture</li>
+            <li><span class="tick">&#9633;</span> Tank, stack and vessel inspection</li>
+            <li><span class="tick">&#9633;</span> Bridge and soffit condition recording</li>
+            <li><span class="tick">&#9633;</span> Confined space documentation</li>
+            </ul>
+          </div>
+          <div>
+            <span class="eyebrow">Deliverable formats</span>
+            <div class="format-chips" style="margin-top:1.6rem;"><span class="chip">JPG</span><span class="chip">GeoTIFF</span><span class="chip">PDF report</span><span class="chip">Orthomosaic</span><span class="chip">3D model</span></div>
+            <p style="margin-top:1.8rem; color:var(--ink-soft); font-size:.95rem;">
+              If your workflow needs something not listed here, ask — we would rather export to
+              your format than hand you a conversion job.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--card reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Other services</span>
+          <h2>What this connects to.</h2>
+        </div>
+        <div class="sector-list">
+          <a class="sector-row keyboard-focus" href="reality-capture.html">
+            <span class="sn">01</span>
+            <span class="snm">Reality Capture</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="scan-to-bim.html">
+            <span class="sn">02</span>
+            <span class="snm">Scan-to-BIM</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="engineering-surveying.html">
+            <span class="sn">03</span>
+            <span class="snm">Engineering Surveying</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="digital-surveying.html">
+            <span class="sn">04</span>
+            <span class="snm">Digital Surveying</span>
+            <span class="sa">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--navy cta-band reveal">
+      <div class="wrap">
+        <span class="eyebrow">Start a project</span>
+        <h2>Send us the site. We'll send back the method.</h2>
+        <p>Tell us what needs capturing and we'll come back with the right technique, the deliverable
+          format your team already works in, and a timeline you can plan around.</p>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-primary keyboard-focus">Request a quote</a>
+          <a href="services.html" class="btn btn-ghost keyboard-focus">See capabilities</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="logo keyboard-focus" aria-label="DatumX Geomatics — home">
+        <picture>
+          <source srcset="img/datumx-logo-reversed.webp" type="image/webp">
+          <img class="logo-img" src="img/datumx-logo-reversed.png" width="1268" height="745"
+               alt="DatumX Geomatics">
+        </picture>
+      </a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="vision-mission.html">Vision &amp; mission</a>
+          <a href="services.html">Services</a>
+          <a href="approach.html">Approach</a>
+          <a href="technology.html">Technology</a>
+          <a href="industries.html">Industries</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <div class="fnote">Map <b>|</b> Measure <b>|</b> Model <b>|</b> Manage</div>
+        <div class="fnote">&copy; <span data-year>2026</span> DatumX Geomatics, United Arab Emirates</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>

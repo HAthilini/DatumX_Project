@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DatumX Geomatics | Reality capture, scan-to-BIM and surveying in the UAE</title>
+  <meta name="description" content="UAE-based surveying and digital engineering practice delivering reality capture, scan-to-BIM, engineering surveying, digital twin data and drone inspection.">
+  <meta name="theme-color" content="#013648">
+  <meta property="og:title" content="DatumX Geomatics | Reality capture, scan-to-BIM and surveying in the UAE">
+  <meta property="og:description" content="UAE-based surveying and digital engineering practice delivering reality capture, scan-to-BIM, engineering surveying, digital twin data and drone inspection.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/datumx-logo.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23013648'/%3E%3Cpath d='M37.5 6.5 29.5 2.5 2.5 31.5 10.5 37Z' fill='%2312BBB4'/%3E%3Cpath d='M2.5 6.5 10.5 2.5 37.5 31.5 29.5 37Z' fill='%23F3F3E7'/%3E%3Ccircle cx='20' cy='19.6' r='3.4' fill='%23C63A33'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="reticle" aria-hidden="true">
+    <svg class="pin" viewBox="0 0 26 36">
+      <path class="pin-body" d="M13 1.2C7.2 1.2 2.6 5.8 2.6 11.6c0 7.9 10.4 23.2 10.4 23.2s10.4-15.3 10.4-23.2C23.4 5.8 18.8 1.2 13 1.2Z"/>
+      <circle class="pin-eye" cx="13" cy="11.6" r="3.9"/>
+    </svg>
+    <span class="ping"></span>
+    <div class="coord">E 0000&nbsp;&nbsp;N 0000</div>
+  </div>
+
+  <div id="pole" aria-hidden="true">
+    <div class="shaft">
+      <div class="marker"></div>
+      <div class="rl">RL 1042.60</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a href="index.html" class="logo keyboard-focus" aria-label="DatumX Geomatics — home">
+        <picture>
+          <source srcset="img/datumx-logo-reversed.webp" type="image/webp">
+          <img class="logo-img" src="img/datumx-logo-reversed.png" width="1268" height="745"
+               alt="DatumX Geomatics">
+        </picture>
+      </a>
+      <div class="navlinks">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="approach.html">Approach</a>
+          <a href="technology.html">Technology</a>
+          <a href="industries.html">Industries</a>
+          <a href="contact.html">Contact</a>
+      </div>
+      <a href="contact.html" class="btn btn-primary navcta keyboard-focus">Request a quote</a>
+      <button class="navtoggle keyboard-focus" aria-expanded="false" aria-controls="mobilenav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobilenav" id="mobilenav">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="approach.html">Approach</a>
+          <a href="technology.html">Technology</a>
+          <a href="industries.html">Industries</a>
+          <a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn btn-primary keyboard-focus">Request a quote</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="scan-hero">
+      <canvas id="pointcloud" aria-hidden="true"></canvas>
+
+      <div class="hero-drone" aria-hidden="true">
+        <div class="drone-bob">
+          <svg viewBox="0 0 240 150">
+            <defs>
+              <linearGradient id="beamgrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#12BBB4" stop-opacity=".85"/>
+                <stop offset="100%" stop-color="#12BBB4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="beam" d="M120 96 L84 150 L156 150 Z" fill="url(#beamgrad)"/>
+            <g class="frame">
+              <path d="M96 62 L46 44 M144 62 L194 44 M96 76 L46 92 M144 76 L194 92"/>
+              <path d="M104 88 L98 112 M136 88 L142 112"/>
+              <path d="M96 112 L110 112 M130 112 L144 112"/>
+            </g>
+            <rect class="hull" x="92" y="56" width="56" height="30" rx="8"/>
+            <circle class="frame" cx="120" cy="93" r="9" fill="none"/>
+            <circle class="lens" cx="120" cy="93" r="4"/>
+            <g>
+              <circle class="disc" cx="46" cy="44" r="30"/>
+              <circle class="disc" cx="194" cy="44" r="30"/>
+              <circle class="disc" cx="46" cy="92" r="30"/>
+              <circle class="disc" cx="194" cy="92" r="30"/>
+              <g class="rotor"><ellipse cx="46" cy="44" rx="29" ry="5.5"/></g>
+              <g class="rotor"><ellipse cx="194" cy="44" rx="29" ry="5.5"/></g>
+              <g class="rotor"><ellipse cx="46" cy="92" rx="29" ry="5.5"/></g>
+              <g class="rotor"><ellipse cx="194" cy="92" rx="29" ry="5.5"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="wrap">
+        <h1 class="lk-logo">
+          <picture>
+            <source srcset="img/datumx-logo-reversed.webp" type="image/webp">
+            <img src="img/datumx-logo-reversed.png" width="1268" height="745" fetchpriority="high"
+                 alt="DatumX Geomatics — Map, Measure, Model, Manage">
+          </picture>
+        </h1>
+        <p class="hero-sub">A UAE reality capture, surveying and digital engineering practice.
+          We turn sites, structures and assets into data your team can build from.</p>
+        <div class="hero-ctas">
+          <a href="contact.html" class="btn btn-primary keyboard-focus">Request a quote</a>
+          <a href="services.html" class="btn btn-ghost keyboard-focus">See capabilities</a>
+        </div>
+      </div>
+      <div class="scan-readout">
+        Registration pass<br>
+        <b data-cloud-points>0</b> points &middot; <b>5</b> control targets
+      </div>
+      <a class="scroll-cue keyboard-focus" href="#map">Scroll <i></i></a>
+    </section>
+
+    <section class="manifesto" id="map">
+      <div class="wrap">
+        <article class="mfst reveal" data-tone="teal">
+          <span class="mfst-shape">
+            <img src="img/circle-map.png" width="900" height="900" loading="lazy"
+                 alt="Contoured ground with a survey control traverse between stations">
+          </span>
+          <div class="mfst-inner">
+            <p class="mfst-lead"><b>01</b> before anything gets built, we</p>
+            <h2 class="mfst-word">Map</h2>
+            <p class="mfst-body">We put the site on a coordinate system and keep it there. Control, boundaries, topography and corridors — captured by GNSS, total station and UAV so every later dataset lands in the same place.</p>
+            <div class="mfst-chips">
+              <span class="chip">Control survey</span>
+              <span class="chip">Topographic survey</span>
+              <span class="chip">UAV mapping</span>
+              <span class="chip">Setting out</span>
+            </div>
+          </div>
+        </article>
+        <article class="mfst reveal" data-tone="red">
+          <span class="mfst-shape">
+            <img src="img/circle-measure.png" width="900" height="900" loading="lazy"
+                 alt="A laser scanner sweeping a building face, with a dimension line across it">
+          </span>
+          <div class="mfst-inner">
+            <p class="mfst-lead"><b>02</b> to the tolerance the job needs, we</p>
+            <h2 class="mfst-word">Measure</h2>
+            <p class="mfst-body">Laser scanners and mobile mapping record what is actually there, at surface density. Registration reports come with the cloud, so you know what the data can carry before you build on it.</p>
+            <div class="mfst-chips">
+              <span class="chip">Terrestrial laser scanning</span>
+              <span class="chip">Mobile mapping</span>
+              <span class="chip">UAV LiDAR</span>
+              <span class="chip">Registration &amp; QC</span>
+            </div>
+          </div>
+        </article>
+        <article class="mfst reveal" data-tone="teal">
+          <span class="mfst-shape">
+            <img src="img/circle-model.png" width="900" height="900" loading="lazy"
+                 alt="An isometric BIM frame of slabs and columns, built from a ghosted point cloud">
+          </span>
+          <div class="mfst-inner">
+            <p class="mfst-lead"><b>03</b> so your team can build from it, we</p>
+            <h2 class="mfst-word">Model</h2>
+            <p class="mfst-body">Point clouds become Revit models, drawings and surfaces at the Level of Development your project needs — architectural, structural and MEP, delivered into the software you already run.</p>
+            <div class="mfst-chips">
+              <span class="chip">Scan-to-BIM</span>
+              <span class="chip">Revit models</span>
+              <span class="chip">GA drawings</span>
+              <span class="chip">Mesh &amp; orthomosaics</span>
+            </div>
+          </div>
+        </article>
+        <article class="mfst reveal" data-tone="red">
+          <span class="mfst-shape">
+            <img src="img/circle-manage.png" width="900" height="900" loading="lazy"
+                 alt="A building in plan with monitored assets reporting in, and repeat survey rings">
+          </span>
+          <div class="mfst-inner">
+            <p class="mfst-lead"><b>04</b> for the whole life of the asset, we</p>
+            <h2 class="mfst-word">Manage</h2>
+            <p class="mfst-body">The same capture keeps working after handover: progress monitoring, deviation checks, inspection records and digital twin data for the people who operate the building.</p>
+            <div class="mfst-chips">
+              <span class="chip">Progress monitoring</span>
+              <span class="chip">Drone inspection</span>
+              <span class="chip">Digital twin data</span>
+              <span class="chip">Asset records</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="statement">
+      <div class="wrap">
+        <span class="eyebrow">Who we are</span>
+        <h2>Reality capture, surveying and <em>scan-to-BIM</em>, from one team in the UAE.</h2>
+        <div class="hero-ctas">
+          <a href="about.html" class="btn btn-ghost keyboard-focus">About DatumX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Where we work</span>
+          <h2>Fourteen sectors, from tower cores to quay walls.</h2>
+        </div>
+        <div class="sector-list">
+          <a class="sector-row keyboard-focus" href="industries.html">
+            <span class="sn">01</span>
+            <span class="snm">Construction</span>
+            <span class="sd">Setting out, progress monitoring and as-built records on live sites.</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="industries.html">
+            <span class="sn">02</span>
+            <span class="snm">Infrastructure &amp; transport</span>
+            <span class="sd">Corridors, bridges and highways captured from the ground and the air.</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="industries.html">
+            <span class="sn">03</span>
+            <span class="snm">Oil, gas &amp; industrial</span>
+            <span class="sd">Dense plant and MEP documented for brownfield and shutdown work.</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="industries.html">
+            <span class="sn">04</span>
+            <span class="snm">Ports &amp; marine</span>
+            <span class="sd">Quay walls, berths and seabed measured into one continuous surface.</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="industries.html">
+            <span class="sn">05</span>
+            <span class="snm">Airports</span>
+            <span class="sd">Terminals and airside assets recorded without stopping operations.</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="industries.html">
+            <span class="sn">06</span>
+            <span class="snm">Real estate &amp; facility management</span>
+            <span class="sd">Existing-condition models for fit-out, handover and asset records.</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="industries.html">
+            <span class="sn">07</span>
+            <span class="snm">Healthcare &amp; education</span>
+            <span class="sd">Occupied buildings surveyed around the people using them.</span>
+            <span class="sa">&rarr;</span>
+          </a>
+          <a class="sector-row keyboard-focus" href="industries.html">
+            <span class="sn">08</span>
+            <span class="snm">Heritage &amp; cultural</span>
+            <span class="sd">Façades and interiors recorded in full before anything is touched.</span>
+            <span class="sa">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--navy reveal">
+      <div class="wrap">
+        <div class="stat-rail">
+          <div>
+            <div class="num">05</div>
+            <div class="lab">Years active in the UAE</div>
+          </div>
+          <div>
+            <div class="num">10<sup>+</sup></div>
+            <div class="lab">Years combined team experience</div>
+          </div>
+          <div>
+            <div class="num">05</div>
+            <div class="lab">Core service disciplines</div>
+          </div>
+          <div>
+            <div class="num">14</div>
+            <div class="lab">Industries served</div>
+          </div>
+        </div>
+        <div class="diffs">
+          <div class="diff">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="4"/><circle cx="5" cy="6" r="2.5"/><circle cx="29" cy="6" r="2.5"/><circle cx="5" cy="28" r="2.5"/><circle cx="29" cy="28" r="2.5"/><path d="M7 8l7 6M27 8l-7 6M7 26l7-6M27 26l-7-6"/></svg>
+            <h4>One team, field to model</h4>
+            <p>The crew that captures the site sits in the same office as the modellers. Nothing is lost in a handover between two companies.</p>
+          </div>
+          <div class="diff">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l12 5v9c0 7-5 12-12 15C10 29 5 24 5 17V8z"/><path d="M12 17l4 4 7-8"/></svg>
+            <h4>Checked before it ships</h4>
+            <p>Registration reports, control checks and a second engineer's review sit between the scanner and your inbox, on every job.</p>
+          </div>
+          <div class="diff">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4L4 11l13 7 13-7z"/><path d="M4 17l13 7 13-7"/><path d="M4 23l13 7 13-7"/></svg>
+            <h4>Your file formats</h4>
+            <p>RVT, DWG, E57, RCP, LAS, IFC. We deliver into the workflow you already run rather than asking you to adopt ours.</p>
+          </div>
+          <div class="diff">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 14a11 11 0 0119-4"/><path d="M28 20a11 11 0 01-19 4"/><path d="M25 5v5h-5M9 29v-5h5"/></svg>
+            <h4>Capture once, reuse everywhere</h4>
+            <p>One survey serves design, construction monitoring, handover and facility management instead of four separate mobilisations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="logo keyboard-focus" aria-label="DatumX Geomatics — home">
+        <picture>
+          <source srcset="img/datumx-logo-reversed.webp" type="image/webp">
+          <img class="logo-img" src="img/datumx-logo-reversed.png" width="1268" height="745"
+               alt="DatumX Geomatics">
+        </picture>
+      </a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="vision-mission.html">Vision &amp; mission</a>
+          <a href="services.html">Services</a>
+          <a href="approach.html">Approach</a>
+          <a href="technology.html">Technology</a>
+          <a href="industries.html">Industries</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <div class="fnote">Map <b>|</b> Measure <b>|</b> Model <b>|</b> Manage</div>
+        <div class="fnote">&copy; <span data-year>2026</span> DatumX Geomatics, United Arab Emirates</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approach | DatumX Geomatics</title>
+  <meta name="description" content="How DatumX chooses between total station, GNSS, UAV, laser scanning and echo sounding on each site.">
+  <meta name="theme-color" content="#013648">
+  <meta property="og:title" content="Approach | DatumX Geomatics">
+  <meta property="og:description" content="How DatumX chooses between total station, GNSS, UAV, laser scanning and echo sounding on each site.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/datumx-logo.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23013648'/%3E%3Cpath d='M37.5 6.5 29.5 2.5 2.5 31.5 10.5 37Z' fill='%2312BBB4'/%3E%3Cpath d='M2.5 6.5 10.5 2.5 37.5 31.5 29.5 37Z' fill='%23F3F3E7'/%3E%3Ccircle cx='20' cy='19.6' r='3.4' fill='%23C63A33'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="reticle" aria-hidden="true">
+    <svg class="pin" viewBox="0 0 26 36">
+      <path class="pin-body" d="M13 1.2C7.2 1.2 2.6 5.8 2.6 11.6c0 7.9 10.4 23.2 10.4 23.2s10.4-15.3 10.4-23.2C23.4 5.8 18.8 1.2 13 1.2Z"/>
+      <circle class="pin-eye" cx="13" cy="11.6" r="3.9"/>
+    </svg>
+    <span class="ping"></span>
+    <div class="coord">E 0000&nbsp;&nbsp;N 0000</div>
+  </div>
+
+  <div id="pole" aria-hidden="true">
+    <div class="shaft">
+      <div class="marker"></div>
+      <div class="rl">RL 1042.60</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a href="index.html" class="logo keyboard-focus" aria-label="DatumX Geomatics — home">
+        <picture>
+          <source srcset="img/datumx-logo-reversed.webp" type="image/webp">
+          <img class="logo-img" src="img/datumx-logo-reversed.png" width="1268" height="745"
+               alt="DatumX Geomatics">
+        </picture>
+      </a>
+      <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="approach.html" aria-current="page">Approach</a>
+          <a href="technology.html">Technology</a>
+          <a href="industries.html">Industries</a>
+          <a href="contact.html">Contact</a>
+      </div>
+      <a href="contact.html" class="btn btn-primary navcta keyboard-focus">Request a quote</a>
+      <button class="navtoggle keyboard-focus" aria-expanded="false" aria-controls="mobilenav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobilenav" id="mobilenav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="approach.html" aria-current="page">Approach</a>
+          <a href="technology.html">Technology</a>
+          <a href="industries.html">Industries</a>
+          <a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn btn-primary keyboard-focus">Request a quote</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="masthead">
+      <div class="wrap">
+        <span class="eyebrow">Approach</span>
+        <h1>The right instrument for the site.</h1>
+        <p>Every project starts with a method chosen for the ground, the timeline and the precision the work actually needs — not for the kit that happens to be in the van.</p>
+        <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Approach</div>
+      </div>
+    </section>
+
+    <section class="section reveal in">
+      <div class="wrap">
+        <div class="tabs" role="tablist" aria-label="Survey methods">
+          <button class="tab-btn active keyboard-focus" data-tab="total-station" role="tab" aria-selected="true" aria-controls="panel-total-station" tabindex="0">Total station</button>
+          <button class="tab-btn keyboard-focus" data-tab="gnss" role="tab" aria-selected="false" aria-controls="panel-gnss" tabindex="-1">GNSS / GPS</button>
+          <button class="tab-btn keyboard-focus" data-tab="uav" role="tab" aria-selected="false" aria-controls="panel-uav" tabindex="-1">UAV</button>
+          <button class="tab-btn keyboard-focus" data-tab="scanners" role="tab" aria-selected="false" aria-controls="panel-scanners" tabindex="-1">Laser scanners</button>
+          <button class="tab-btn keyboard-focus" data-tab="echo" role="tab" aria-selected="false" aria-controls="panel-echo" tabindex="-1">Echo sounding</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="total-station" id="panel-total-station" role="tabpanel">
+          <div>
+            <h4>What it's for</h4>
+            <ul>
+              <li>Topographic survey</li>
+              <li>As-built survey</li>
+              <li>Cadastral survey and boundary demarcation</li>
+              <li>Inspection survey</li>
+              <li>Construction setting out</li>
+              <li>Engineering survey works</li>
+              <li>Control traversing</li>
+            </ul>
+            <h4>How we run it</h4>
+            <ul>
+              <li>Closed-loop traverse on every control run</li>
+              <li>Redundant observations on primary control points</li>
+              <li>Every point coded in the field, not reconstructed in the office</li>
+            </ul>
+            <p class="note">Slower to run than GNSS or scanning, but it remains the most precise ground method we offer — which is why the control for everything else starts here.</p>
+          </div>
+          <div class="instrument-visual">
+            <div class="vis-title">Ground control &amp; precision</div>
+            <div class="readout-line"><span>Equipment</span><span>Robotic total station, tripod, prism, prism pole</span></div>
+            <div class="readout-line"><span>Typical use</span><span>Control, setting out, as-built</span></div>
+            <div class="readout-line"><span>Crew</span><span>1–2 surveyors</span></div>
+            <div class="readout-line"><span>Output</span><span>Coordinate list, DWG, LandXML</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="gnss" id="panel-gnss" role="tabpanel" hidden>
+          <div>
+            <h4>What it's for</h4>
+            <ul>
+              <li>Primary control establishment</li>
+              <li>Topographic survey over open ground</li>
+              <li>Site setting out and stake-out</li>
+              <li>Boundary and plot demarcation</li>
+              <li>Tying legacy data onto a common grid</li>
+            </ul>
+            <h4>How we run it</h4>
+            <ul>
+              <li>Static baselines for primary control, RTK for detail</li>
+              <li>Independent re-observation on every control station</li>
+              <li>Transformation to the project grid recorded and handed over</li>
+            </ul>
+            <p class="note">Fast across open sites and the quickest way to put every later dataset onto one coordinate system.</p>
+          </div>
+          <div class="instrument-visual">
+            <div class="vis-title">Coordinates on the project grid</div>
+            <div class="readout-line"><span>Equipment</span><span>Multi-constellation GNSS rover and base</span></div>
+            <div class="readout-line"><span>Mode</span><span>Static, fast static, RTK</span></div>
+            <div class="readout-line"><span>Datum</span><span>Project grid or local datum as specified</span></div>
+            <div class="readout-line"><span>Crew</span><span>1–2 surveyors</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="uav" id="panel-uav" role="tabpanel" hidden>
+          <div>
+            <h4>What it's for</h4>
+            <ul>
+              <li>Site-wide orthomosaics and topographic mapping</li>
+              <li>Stockpile and earthworks volumes</li>
+              <li>Construction progress monitoring</li>
+              <li>Corridor and right-of-way mapping</li>
+              <li>Façade, roof and structure inspection</li>
+            </ul>
+            <h4>How we run it</h4>
+            <ul>
+              <li>Flown by certified pilots under the permissions each site requires</li>
+              <li>Ground control targets surveyed and used in every adjustment</li>
+              <li>Independent check points held back to verify the result</li>
+            </ul>
+            <p class="note">Covers ground no crew can walk quickly, and captures surfaces that are unsafe to reach on foot.</p>
+          </div>
+          <div class="instrument-visual">
+            <div class="vis-title">Photogrammetry &amp; LiDAR from the air</div>
+            <div class="readout-line"><span>Platforms</span><span>Multirotor and fixed-wing</span></div>
+            <div class="readout-line"><span>Sensors</span><span>RGB photogrammetry, LiDAR, thermal</span></div>
+            <div class="readout-line"><span>Output</span><span>Orthomosaic, DSM/DTM, point cloud, mesh</span></div>
+            <div class="readout-line"><span>Control</span><span>Surveyed GCPs and check points</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="scanners" id="panel-scanners" role="tabpanel" hidden>
+          <div>
+            <h4>What it's for</h4>
+            <ul>
+              <li>Existing-condition capture for scan-to-BIM</li>
+              <li>Complex plant, MEP and industrial documentation</li>
+              <li>Heritage and façade recording</li>
+              <li>Verification of built work against design</li>
+              <li>Clash and deviation analysis</li>
+            </ul>
+            <h4>How we run it</h4>
+            <ul>
+              <li>Static scanning for accuracy, mobile mapping for coverage</li>
+              <li>Registration reports issued with the point cloud</li>
+              <li>Cloud tied to surveyed control, not just scan-to-scan</li>
+            </ul>
+            <p class="note">The densest record we can make of what is actually there — and the input to almost every model we build.</p>
+          </div>
+          <div class="instrument-visual">
+            <div class="vis-title">Reality capture at surface density</div>
+            <div class="readout-line"><span>Static</span><span>Terrestrial laser scanners</span></div>
+            <div class="readout-line"><span>Mobile</span><span>Handheld and backpack mapping systems</span></div>
+            <div class="readout-line"><span>Output</span><span>E57, RCP/RCS, LAS/LAZ, RVT</span></div>
+            <div class="readout-line"><span>QA</span><span>Registration report with every delivery</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="echo" id="panel-echo" role="tabpanel" hidden>
+          <div>
+            <h4>What it's for</h4>
+            <ul>
+              <li>Bathymetric and seabed survey</li>
+              <li>Channel and berth pocket survey</li>
+              <li>Dredging and reclamation volumes</li>
+              <li>Siltation and scour monitoring</li>
+              <li>Quay wall and marine structure condition survey</li>
+            </ul>
+            <h4>How we run it</h4>
+            <ul>
+              <li>Positioning tied to the same land control as the topographic survey</li>
+              <li>Sound velocity and tide corrections applied and recorded</li>
+              <li>Surveyed above and below water so one surface is delivered</li>
+            </ul>
+            <p class="note">Where the site continues past the shoreline, the record should too — the land and marine data arrive as a single continuous surface.</p>
+          </div>
+          <div class="instrument-visual">
+            <div class="vis-title">Below the waterline</div>
+            <div class="readout-line"><span>Method</span><span>Single-beam and multibeam echo sounding</span></div>
+            <div class="readout-line"><span>Positioning</span><span>RTK GNSS with heading</span></div>
+            <div class="readout-line"><span>Corrections</span><span>Tide and sound velocity</span></div>
+            <div class="readout-line"><span>Output</span><span>Contours, DTM, volume report</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--navy cta-band reveal">
+      <div class="wrap">
+        <span class="eyebrow">Start a project</span>
+        <h2>Send us the site. We'll send back the method.</h2>
+        <p>Tell us what needs capturing and we'll come back with the right technique, the deliverable
+          format your team already works in, and a timeline you can plan around.</p>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-primary keyboard-focus">Request a quote</a>
+          <a href="services.html" class="btn btn-ghost keyboard-focus">See capabilities</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="logo keyboard-focus" aria-label="DatumX Geomatics — home">
+        <picture>
+          <source srcset="img/datumx-logo-reversed.webp" type="image/webp">
+          <img class="logo-img" src="img/datumx-logo-reversed.png" width="1268" height="745"
+               alt="DatumX Geomatics">
+        </picture>
+      </a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="vision-mission.html">Vision &amp; mission</a>
+          <a href="services.html">Services</a>
+          <a href="approach.html">Approach</a>
+          <a href="technology.html">Technology</a>
+          <a href="industries.html">Industries</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <div class="fnote">Map <b>|</b> Measure <b>|</b> Model <b>|</b> Manage</div>
+        <div class="fnote">&copy; <span data-year>2026</span> DatumX Geomatics, United Arab Emirates</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
